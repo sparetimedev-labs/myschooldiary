@@ -1,0 +1,249 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "93a1d13bbecc2c844e6b073adaa63454",
+    "entities": [
+      {
+        "tableName": "compito",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chiave` TEXT NOT NULL, `dataConsegna` TEXT NOT NULL, `dataAssegnazione` TEXT NOT NULL, `pkMateria` TEXT NOT NULL, `materia` TEXT NOT NULL, `testo` TEXT NOT NULL, `docente` TEXT NOT NULL, PRIMARY KEY(`chiave`))",
+        "fields": [
+          {
+            "fieldPath": "chiave",
+            "columnName": "chiave",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataConsegna",
+            "columnName": "dataConsegna",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataAssegnazione",
+            "columnName": "dataAssegnazione",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pkMateria",
+            "columnName": "pkMateria",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "materia",
+            "columnName": "materia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "testo",
+            "columnName": "testo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "docente",
+            "columnName": "docente",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "chiave"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_compito_dataConsegna_materia_testo",
+            "unique": false,
+            "columnNames": [
+              "dataConsegna",
+              "materia",
+              "testo"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_compito_dataConsegna_materia_testo` ON `${TABLE_NAME}` (`dataConsegna`, `materia`, `testo`)"
+          }
+        ]
+      },
+      {
+        "tableName": "stato_fatto",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chiave` TEXT NOT NULL, `fatto` INTEGER NOT NULL, `marcatoIl` INTEGER NOT NULL, PRIMARY KEY(`chiave`))",
+        "fields": [
+          {
+            "fieldPath": "chiave",
+            "columnName": "chiave",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fatto",
+            "columnName": "fatto",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "marcatoIl",
+            "columnName": "marcatoIl",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "chiave"
+          ]
+        }
+      },
+      {
+        "tableName": "profilo_materia",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`pkMateria` TEXT NOT NULL, `materia` TEXT NOT NULL, `icona` TEXT, `colore` INTEGER NOT NULL, PRIMARY KEY(`pkMateria`))",
+        "fields": [
+          {
+            "fieldPath": "pkMateria",
+            "columnName": "pkMateria",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "materia",
+            "columnName": "materia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "icona",
+            "columnName": "icona",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "colore",
+            "columnName": "colore",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "pkMateria"
+          ]
+        }
+      },
+      {
+        "tableName": "alert",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chiave` TEXT NOT NULL, `tipo` TEXT NOT NULL, `materia` TEXT NOT NULL, `docente` TEXT NOT NULL, `dataLezione` TEXT NOT NULL, `testo` TEXT NOT NULL, `sorteggiatoIl` INTEGER NOT NULL, `risoltoIl` INTEGER, `letto` INTEGER NOT NULL, PRIMARY KEY(`chiave`))",
+        "fields": [
+          {
+            "fieldPath": "chiave",
+            "columnName": "chiave",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "materia",
+            "columnName": "materia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "docente",
+            "columnName": "docente",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataLezione",
+            "columnName": "dataLezione",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "testo",
+            "columnName": "testo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sorteggiatoIl",
+            "columnName": "sorteggiatoIl",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "risoltoIl",
+            "columnName": "risoltoIl",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "letto",
+            "columnName": "letto",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "chiave"
+          ]
+        }
+      },
+      {
+        "tableName": "sync_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `ultimoTentativo` INTEGER, `ultimoSuccesso` INTEGER, `ultimoErrore` TEXT, `versioneClientArgo` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ultimoTentativo",
+            "columnName": "ultimoTentativo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ultimoSuccesso",
+            "columnName": "ultimoSuccesso",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ultimoErrore",
+            "columnName": "ultimoErrore",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "versioneClientArgo",
+            "columnName": "versioneClientArgo",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '93a1d13bbecc2c844e6b073adaa63454')"
+    ]
+  }
+}

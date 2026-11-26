@@ -1,0 +1,79 @@
+[
+  {
+    "testo": "Ciao, benvenuto in My School Diary!\nQui potrai vedere i tuoi compiti in modo facile e veloce.\nIniziamo!",
+    "schermata": "diario",
+    "bersaglio": null,
+    "azione": "nessuna",
+    "sfocato": true
+  },
+  {
+    "testo": "Se clicchi GIORNO potrai vedere i compiti assegnati per il giorno seguente.\nCliccando sul compito puoi indicare di averlo fatto.",
+    "schermata": "diario",
+    "bersaglio": "tab_giorno",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "Nella scheda SETTIMANA puoi dare un'occhiata a tutti i compiti dei prossimi giorni in un colpo solo, divisi per materia!",
+    "schermata": "settimana",
+    "bersaglio": "tab_settimana",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "Con il CALENDARIO puoi sfogliare comodamente le giornate del mese per controllare le date dei compiti e delle verifiche.",
+    "schermata": "calendario",
+    "bersaglio": "btn_calendario",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "La funzione ZAINO ti mostra le materie previste per il giorno dopo: preparare la cartella la sera sarà un gioco da ragazzi!",
+    "schermata": "zaino",
+    "bersaglio": "btn_zaino",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "Con il tasto MENU in basso a destra accedi a tutte le sezioni dell'app e puoi riaprire il tutorial quando vorrai.",
+    "schermata": "zaino",
+    "bersaglio": "btn_menu",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "Nelle IMPOSTAZIONI puoi sincronizzare manualmente i dati dal registro elettronico ed esportare un backup dei tuoi compiti.",
+    "schermata": "menu",
+    "bersaglio": "btn_impostazioni",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "Nella sezione ALERT trovi segnalati i compiti senza data di consegna o eventuali avvisi importanti da verificare.",
+    "schermata": "menu",
+    "bersaglio": "voce_alert",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "In ORARIO trovi l'orario settimanale delle lezioni con tutte le materie e le ore scandite giorno per giorno.",
+    "schermata": "menu",
+    "bersaglio": "btn_orario",
+    "azione": "tap",
+    "sfocato": false
+  },
+  {
+    "testo": "Puoi anche inserire o modificare l'orario e condividerlo con i compagni.",
+    "schermata": "orario",
+    "bersaglio": null,
+    "azione": "nessuna",
+    "sfocato": false
+  },
+  {
+    "testo": "Perfetto, adesso sei pronto per iniziare!\nBuono studio e buona giornata con My School Diary!",
+    "schermata": "splash",
+    "bersaglio": null,
+    "azione": "nessuna",
+    "sfocato": true
+  }
+]

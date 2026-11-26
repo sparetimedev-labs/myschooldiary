@@ -1,0 +1,76 @@
+FROM eclipse-temurin:21-jdk-jammy
+
+ENV ANDROID_HOME=/opt/android-sdk
+ENV ANDROID_SDK_ROOT=$ANDROID_HOME
+ENV AVD_NAME=ci_avd
+ENV PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+
+# Dipendenze base e librerie native richieste dall'emulatore Android headless
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        git \
+        libasound2 \
+        libdbus-1-3 \
+        libexpat1 \
+        libfontconfig1 \
+        libgl1 \
+        libglu1-mesa \
+        libnspr4 \
+        libnss3 \
+        libpulse0 \
+        libx11-6 \
+        libx11-xcb1 \
+        libxcb-cursor0 \
+        libxcb-icccm4 \
+        libxcb-image0 \
+        libxcb-keysyms1 \
+        libxcb-randr0 \
+        libxcb-render-util0 \
+        libxcb-shape0 \
+        libxcb-xfixes0 \
+        libxcb-xkb1 \
+        libxcb1 \
+        libxcomposite1 \
+        libxcursor1 \
+        libxdamage1 \
+        libxext6 \
+        libxfixes3 \
+        libxi6 \
+        libxkbcommon-x11-0 \
+        libxkbcommon0 \
+        libxkbfile1 \
+        libxrandr2 \
+        libxrender1 \
+        libxtst6 \
+        unzip \
+        wget && \
+    rm -rf /var/lib/apt/lists/*
+
+# Command-line tools dell'SDK Android
+RUN wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/tools.zip && \
+    mkdir -p $ANDROID_HOME/cmdline-tools && \
+    unzip -q /tmp/tools.zip -d $ANDROID_HOME/cmdline-tools && \
+    mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest && \
+    rm /tmp/tools.zip
+
+# Licenze + pacchetti SDK + emulatore + system image (x86_64 ATD Android 14)
+RUN yes | sdkmanager --licenses > /dev/null && \
+    sdkmanager \
+        "platform-tools" \
+        "platforms;android-36" \
+        "build-tools;36.0.0" \
+        "emulator" \
+        "system-images;android-34;aosp_atd;x86_64"
+
+# Pre-configurazione AVD headless
+RUN echo "no" | avdmanager create avd \
+    -n "$AVD_NAME" \
+    -k "system-images;android-34;aosp_atd;x86_64" \
+    --force
+
+COPY start-emulator.sh /usr/local/bin/start-emulator
+RUN chmod +x /usr/local/bin/start-emulator
+
+WORKDIR /project
+ENTRYPOINT []

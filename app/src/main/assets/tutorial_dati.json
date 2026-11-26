@@ -1,0 +1,198 @@
+{
+  "materie": [
+    {
+      "pk": "MAT",
+      "nome": "Matematica",
+      "colore": "#5D8CE8",
+      "icona": "matematica"
+    },
+    {
+      "pk": "ITA",
+      "nome": "Italiano",
+      "colore": "#E85D75",
+      "icona": "italiano"
+    },
+    {
+      "pk": "ING",
+      "nome": "Inglese",
+      "colore": "#5DE88C",
+      "icona": "inglese"
+    },
+    {
+      "pk": "STO",
+      "nome": "Storia",
+      "colore": "#E8CE5D",
+      "icona": "storia"
+    },
+    {
+      "pk": "SCI",
+      "nome": "Scienze",
+      "colore": "#5DCEE8",
+      "icona": "scienze"
+    },
+    {
+      "pk": "ART",
+      "nome": "Arte",
+      "colore": "#9B5DE8",
+      "icona": "arte"
+    }
+  ],
+  "compiti": [
+    {
+      "pkMateria": "MAT",
+      "testo": "Esercizi pag. 142 n. 3, 4, 5 sulle equazioni",
+      "docente": "Prof.ssa Bianchi",
+      "giornoRelativo": 0,
+      "fatto": false
+    },
+    {
+      "pkMateria": "ITA",
+      "testo": "Leggere capitolo 4 de I Promessi Sposi",
+      "docente": "Prof. Rossi",
+      "giornoRelativo": 0,
+      "fatto": true
+    },
+    {
+      "pkMateria": "STO",
+      "testo": "Ripassare il Risorgimento italiano (pag. 80-95)",
+      "docente": "Prof. Neri",
+      "giornoRelativo": 1,
+      "fatto": false
+    },
+    {
+      "pkMateria": "ING",
+      "testo": "Reading comprehension unit 5, questions 1-10",
+      "docente": "Prof. Smith",
+      "giornoRelativo": 1,
+      "fatto": false
+    },
+    {
+      "pkMateria": "SCI",
+      "testo": "Relazione sull'esperimento di chimica in laboratorio",
+      "docente": "Prof. Verdi",
+      "giornoRelativo": 2,
+      "fatto": false
+    },
+    {
+      "pkMateria": "MAT",
+      "testo": "Studio teorico disequazioni di secondo grado",
+      "docente": "Prof.ssa Bianchi",
+      "giornoRelativo": 3,
+      "fatto": false
+    },
+    {
+      "pkMateria": "ART",
+      "testo": "Completare la tavola geometrica con campiture a colori",
+      "docente": "Prof.ssa Galli",
+      "giornoRelativo": 7,
+      "fatto": false
+    }
+  ],
+  "orario": [
+    {
+      "giorno": 1,
+      "slot": 8,
+      "materia": "Italiano"
+    },
+    {
+      "giorno": 1,
+      "slot": 9,
+      "materia": "Italiano"
+    },
+    {
+      "giorno": 1,
+      "slot": 10,
+      "materia": "Matematica"
+    },
+    {
+      "giorno": 1,
+      "slot": 11,
+      "materia": "Inglese"
+    },
+    {
+      "giorno": 1,
+      "slot": 12,
+      "materia": "Scienze"
+    },
+    {
+      "giorno": 2,
+      "slot": 8,
+      "materia": "Storia"
+    },
+    {
+      "giorno": 2,
+      "slot": 9,
+      "materia": "Matematica"
+    },
+    {
+      "giorno": 2,
+      "slot": 10,
+      "materia": "Matematica"
+    },
+    {
+      "giorno": 2,
+      "slot": 11,
+      "materia": "Arte"
+    },
+    {
+      "giorno": 3,
+      "slot": 8,
+      "materia": "Inglese"
+    },
+    {
+      "giorno": 3,
+      "slot": 9,
+      "materia": "Scienze"
+    },
+    {
+      "giorno": 3,
+      "slot": 10,
+      "materia": "Italiano"
+    },
+    {
+      "giorno": 4,
+      "slot": 8,
+      "materia": "Storia"
+    },
+    {
+      "giorno": 4,
+      "slot": 9,
+      "materia": "Italiano"
+    },
+    {
+      "giorno": 4,
+      "slot": 10,
+      "materia": "Matematica"
+    },
+    {
+      "giorno": 5,
+      "slot": 8,
+      "materia": "Scienze"
+    },
+    {
+      "giorno": 5,
+      "slot": 9,
+      "materia": "Inglese"
+    },
+    {
+      "giorno": 5,
+      "slot": 10,
+      "materia": "Arte"
+    },
+    {
+      "giorno": 5,
+      "slot": 11,
+      "materia": "Matematica"
+    }
+  ],
+  "alert": [
+    {
+      "tipo": "compito_senza_scadenza",
+      "materia": "Scienze",
+      "docente": "Prof. Verdi",
+      "dataLezione": "2026-10-14",
+      "testo": "Portare campioni foglia per osservazione al microscopio",
+      "letto": false
+    }
+  ]
+}

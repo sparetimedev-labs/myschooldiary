@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Silhouette monocromatica pixel art del diario con segnalibro (safe zone centrale 108x108) -->
+
+    <!-- Dorso sinistro -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,33 H39 V69 H36 Z M39,30 H45 V63 H39 Z" />
+
+    <!-- Giunzione superiore/inferiore tra dorso e copertina (lascia trasparente la piega centrale) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,30 H48 V33 H45 Z M45,60 H48 V63 H45 Z" />
+
+    <!-- Copertina frontale -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,30 H69 V63 H48 Z M69,33 H72 V63 H69 Z" />
+
+    <!-- Cornice pagine inferiori (lato destro e bordo inferiore interrotto dal segnalibro) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,69 H42 V72 H39 Z M57,69 H69 V72 H57 Z M69,63 H72 V69 H69 Z" />
+
+    <!-- Segnalibro a coda di rondine -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,63 H54 V78 H51 V75 H48 V78 H45 Z" />
+</vector>
