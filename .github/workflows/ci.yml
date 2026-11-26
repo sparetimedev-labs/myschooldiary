@@ -1,0 +1,259 @@
+name: Multiplatform CI & Release Pipeline
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+
+jobs:
+  linux-verification:
+    name: Linux Verification & Android Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configura JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Configura Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0 platform-tools'
+
+      - name: Rendi eseguibile gradlew
+        run: chmod +x ./gradlew
+
+      - name: Esegui Android verification gate
+        run: ./gradlew :shared:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+
+      - name: Compila klib iOS (cross-compilazione KMP)
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        run: ./gradlew :shared:compileKotlinIosArm64 :shared:compileKotlinIosSimulatorArm64 :shared:compileTestKotlinIosSimulatorArm64
+
+      - name: Prepara Keystore e configurazione di firma release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 || secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS || secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD || secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            KEYSTORE_DIR="${{ runner.temp }}/keystore"
+            mkdir -p "$KEYSTORE_DIR"
+            KEYSTORE_FILE="$KEYSTORE_DIR/release.jks"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+            KEY_PASS="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+            PROPS_FILE="$KEYSTORE_DIR/keystore.properties"
+            cat <<EOF > "$PROPS_FILE"
+            storeFile=$KEYSTORE_FILE
+            storePassword=$KEYSTORE_PASSWORD
+            keyAlias=$KEY_ALIAS
+            keyPassword=$KEY_PASS
+            EOF
+            echo "KEYSTORE_PROPERTIES_FILE=$PROPS_FILE" >> $GITHUB_ENV
+          else
+            echo "Secrets Keystore release non presenti: l'APK verrà compilato non firmato."
+          fi
+
+      - name: Compila APK di Release (R8 minified)
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        env:
+          APP_VERSION_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+        run: ./gradlew :app:assembleRelease
+
+      - name: Prepara artefatti APK e calcola sha256
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        run: |
+          RELEASE_DIR="app/build/outputs/apk/release"
+          TAG_OR_REF=$(echo "${{ github.ref_name }}" | tr '/' '-')
+          APK_NAME="myschooldiary-${TAG_OR_REF}.apk"
+
+          if [ -f "$RELEASE_DIR/app-release.apk" ]; then
+            cp "$RELEASE_DIR/app-release.apk" "$RELEASE_DIR/$APK_NAME"
+          elif [ -f "$RELEASE_DIR/app-release-unsigned.apk" ]; then
+            cp "$RELEASE_DIR/app-release-unsigned.apk" "$RELEASE_DIR/$APK_NAME"
+          else
+            echo "::error::Nessun APK release generato in $RELEASE_DIR"
+            exit 1
+          fi
+
+          cd "$RELEASE_DIR"
+          sha256sum "$APK_NAME" > "${APK_NAME}.sha256"
+          echo "APK generato: $APK_NAME"
+          cat "${APK_NAME}.sha256"
+
+      - name: Carica artefatti Android
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-artifacts
+          path: |
+            app/build/outputs/apk/release/myschooldiary-*.apk
+            app/build/outputs/apk/release/myschooldiary-*.apk.sha256
+            app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn
+
+      - name: Pulisci keystore temporaneo
+        if: always()
+        run: rm -rf "${{ runner.temp }}/keystore"
+
+  ios-verification-and-packaging:
+    name: iOS Verification & Packaging
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configura JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Rendi eseguibile gradlew
+        run: chmod +x ./gradlew
+
+      - name: Esegui iOS Simulator Runtime Tests
+        run: ./gradlew :shared:iosSimulatorArm64Test
+
+      - name: Calcola versione iOS dal tag
+        env:
+          APP_VERSION_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+        run: |
+          RAW_VERSION="${APP_VERSION_TAG#v}"
+          RAW_VERSION="${RAW_VERSION#V}"
+          if [[ "$RAW_VERSION" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+) ]]; then
+            MAJOR="${BASH_REMATCH[1]}"
+            MINOR="${BASH_REMATCH[2]}"
+            PATCH="${BASH_REMATCH[3]}"
+            MARKETING_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+            BUILD_NUMBER=$((10#$MAJOR * 10000 + 10#$MINOR * 100 + 10#$PATCH))
+            if [ "$BUILD_NUMBER" -lt 1 ]; then
+              BUILD_NUMBER=1
+            fi
+          elif [[ "$RAW_VERSION" =~ ^([0-9]+)\.([0-9]+) ]]; then
+            MARKETING_VERSION="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+            BUILD_NUMBER=1
+          else
+            MARKETING_VERSION="0.1.0"
+            BUILD_NUMBER=1
+          fi
+          echo "IOS_MARKETING_VERSION=$MARKETING_VERSION" >> "$GITHUB_ENV"
+          echo "IOS_BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          echo "Versione iOS: $MARKETING_VERSION ($BUILD_NUMBER)"
+
+      - name: Compila Simulator .app e crea archivio zip
+        run: |
+          TAG_OR_REF=$(echo "${{ github.ref_name }}" | tr '/' '-')
+          mkdir -p artifacts
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO MARKETING_VERSION="$IOS_MARKETING_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER" -derivedDataPath build/derivedData
+          (cd build/derivedData/Build/Products/Release-iphonesimulator && zip -r ../../../../../artifacts/myschooldiary-${TAG_OR_REF}-ios-simulator.app.zip iosApp.app)
+
+      - name: Firma condizionale Apple o packaging unsigned .ipa di default
+        env:
+          APPLE_CERT_B64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          APPLE_CERT_PASS: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_PROV_B64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          TAG_OR_REF=$(echo "${{ github.ref_name }}" | tr '/' '-')
+          mkdir -p artifacts
+
+          if [ -n "$APPLE_CERT_B64" ] && [ -n "$APPLE_PROV_B64" ]; then
+            echo "Secret Apple signing presenti: esecuzione archive ed exportArchive con certificato..."
+            KEYCHAIN_PATH="${{ runner.temp }}/build.keychain"
+            KEYCHAIN_PASSWORD="ci_keychain_password"
+            security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+            security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+            security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+            CERT_PATH="${{ runner.temp }}/certificate.p12"
+            echo "$APPLE_CERT_B64" | base64 -d > "$CERT_PATH"
+            security import "$CERT_PATH" -k "$KEYCHAIN_PATH" -P "${APPLE_CERT_PASS:-}" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+            PP_PATH="${{ runner.temp }}/profile.mobileprovision"
+            echo "$APPLE_PROV_B64" | base64 -d > "$PP_PATH"
+            UUID=$(strings "$PP_PATH" | grep -A1 UUID | tr -d '\t\n\r ' | sed -e 's/.*<string>\(.*\)<\/string>.*/\1/')
+            mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+            cp "$PP_PATH" ~/Library/MobileDevice/Provisioning\ Profiles/"$UUID.mobileprovision"
+
+            xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release -sdk iphoneos MARKETING_VERSION="$IOS_MARKETING_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER" archive -archivePath build/iosApp.xcarchive
+            xcodebuild -exportArchive -archivePath build/iosApp.xcarchive -exportOptionsPlist iosApp/exportOptions.plist -exportPath build/exported_ipa
+            cp build/exported_ipa/*.ipa artifacts/myschooldiary-${TAG_OR_REF}.ipa
+
+            security delete-keychain "$KEYCHAIN_PATH" || true
+            rm -f "$CERT_PATH" "$PP_PATH"
+          else
+            echo "Secret Apple signing non configurati: packaging unsigned .ipa di default (CODE_SIGNING_ALLOWED=NO)..."
+            xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO MARKETING_VERSION="$IOS_MARKETING_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER" -derivedDataPath build/derivedData
+            mkdir -p Payload
+            cp -r build/derivedData/Build/Products/Release-iphoneos/iosApp.app Payload/
+            zip -r artifacts/myschooldiary-${TAG_OR_REF}-unsigned.ipa Payload
+            rm -rf Payload
+          fi
+
+      - name: Carica artefatti iOS
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-release-artifacts
+          path: artifacts/*
+          if-no-files-found: warn
+
+  publish-release:
+    name: Pubblica GitHub Release
+    needs: [linux-verification, ios-verification-and-packaging]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scarica tutti gli artefatti di build
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded_artifacts
+
+      - name: Pubblica release con gh release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG_NAME="${{ github.ref_name }}"
+          mkdir -p release_staging
+          find downloaded_artifacts -type f \( -name "myschooldiary-*.apk" -o -name "*.sha256" -o -name "myschooldiary-*.app.zip" -o -name "myschooldiary-*.ipa" \) -exec cp {} release_staging/ \;
+
+          cd release_staging
+          ls -la
+
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            echo "Release $TAG_NAME già esistente, aggiorno gli asset allegati..."
+            gh release upload "$TAG_NAME" * --clobber
+          else
+            echo "Creazione nuova release per $TAG_NAME..."
+            gh release create "$TAG_NAME" * \
+              --title "My School Diary $TAG_NAME" \
+              --generate-notes
+          fi
