@@ -63,12 +63,8 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
             KEY_PASS="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
             PROPS_FILE="$KEYSTORE_DIR/keystore.properties"
-            cat <<EOF > "$PROPS_FILE"
-            storeFile=$KEYSTORE_FILE
-            storePassword=$KEYSTORE_PASSWORD
-            keyAlias=$KEY_ALIAS
-            keyPassword=$KEY_PASS
-            EOF
+            printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$KEYSTORE_FILE" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASS" > "$PROPS_FILE"
             echo "KEYSTORE_PROPERTIES_FILE=$PROPS_FILE" >> $GITHUB_ENV
           else
             echo "Secrets Keystore release non presenti: l'APK verrà compilato non firmato."
