@@ -19,6 +19,7 @@ Ha un aspetto **Pixel Art** curato nei dettagli e nessun server di terze parti: 
   - [Sicurezza (dettagli tecnici)](#sicurezza-dettagli-tecnici)
   - [Guida alla Build e ai Test](#guida-alla-build-e-ai-test)
   - [Build e Release iOS](#build-e-release-ios)
+- [Ringraziamenti](#ringraziamenti)
 - [Licenza e Note Legali](#licenza-e-note-legali)
 
 ---
@@ -313,6 +314,14 @@ adb -d shell am start -n it.sparetimedevlabs.myschooldiary.debug/it.sparetimedev
 # Logcat del telefono
 adb -d logcat | grep "it.sparetimedevlabs.myschooldiary"
 ```
+
+---
+
+## Ringraziamenti
+
+Un ringraziamento speciale all'artista [**risha-artist**](https://github.com/risha-artist) per aver gentilmente concesso il permesso di utilizzare elementi del suo lavoro **shibasgarden** all'interno dell'app.
+
+*Special thanks to the artist [**risha-artist**](https://github.com/risha-artist) for kindly granting permission to use elements from their work **shibasgarden** in this app.*
 
 ---
 

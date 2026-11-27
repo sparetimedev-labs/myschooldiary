@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Norme sulla Privacy — My School Diary</title>
+  <meta name="description" content="Norme sulla Privacy dell'app My School Diary (Android e iOS). Client personale, indipendente e offline-first per Argo DIDUP Famiglia: nessuna raccolta dati, nessun server intermedio, nessun tracker.">
+  <meta name="theme-color" content="#1B2032">
+  <meta name="robots" content="index, follow">
+  <style>
+    @font-face {
+      font-family: "Pixelify Sans";
+      src: url("../assets/pixelify_sans.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      /* Palette ufficiale PixelPalette di My School Diary */
+      --bg-fondo: #15152E;
+      --bg-pannello: #232348;
+      --header-retro: #1B2032;
+      --footer-retro: #1B2032;
+      --frame-azzurro: #8EC5E8;
+      --frame-azzurro-chiaro: #BFE0F5;
+      --frame-azzurro-bevel: #669EC2;
+      --tab-giallo: #FFDE00;
+      --tab-giallo-chiaro: #FFF59C;
+      --tab-giallo-bevel: #E8AA07;
+      --tab-grigio: #D9D9D9;
+      --tab-grigio-bevel: #B8B8B8;
+      --carta: #FAF6EB;
+      --carta-bevel: #D0CCC0;
+      --carta-card: #FFFFFF;
+      --contorno: #05050C;
+      --inchiostro: #15152E;
+      --inchiostro-attenuato: #4A4A63;
+      --testo-chiaro: #F4F1DE;
+      --testo-chiaro-attenuato: #A5A5CC;
+      --accento: #FFD166;
+      --successo: #73EF7A;
+      --successo-scuro: #2E6F36;
+      --bordo-materia: #3E2F1D;
+
+      --font-pixel: "Pixelify Sans", ui-monospace, "Courier New", monospace;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-fondo);
+      background-image:
+        radial-gradient(rgba(142, 197, 232, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--inchiostro);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* Header retrò */
+    .site-header {
+      background-color: var(--header-retro);
+      color: var(--testo-chiaro);
+      border-bottom: 3px solid var(--contorno);
+      box-shadow: 0 4px 0 rgba(5, 5, 12, 0.45);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: var(--tab-giallo);
+      border: 3px solid var(--contorno);
+      box-shadow:
+        inset 2px 2px 0 var(--tab-giallo-chiaro),
+        inset -2px -2px 0 var(--tab-giallo-bevel),
+        3px 3px 0 var(--contorno);
+      display: grid;
+      place-items: center;
+      image-rendering: pixelated;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--accento);
+      text-shadow: 2px 2px 0 var(--contorno);
+    }
+
+    .brand-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--testo-chiaro-attenuato);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--bg-pannello);
+      border: 2px solid var(--contorno);
+      box-shadow: 3px 3px 0 var(--contorno);
+      font-family: var(--font-pixel);
+      font-size: 0.88rem;
+      color: var(--testo-chiaro);
+    }
+
+    .meta-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--successo);
+      border: 2px solid var(--contorno);
+      display: inline-block;
+    }
+
+    /* Contenitore principale stile RetroMultiTabFolderBox */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 28px auto 40px;
+      padding: 0 16px;
+    }
+
+    .folder-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding-left: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .folder-tab {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--inchiostro);
+      background: var(--tab-grigio);
+      border: 3px solid var(--contorno);
+      border-bottom: none;
+      padding: 9px 18px 8px;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px 0 0 var(--tab-grigio-bevel);
+      transform: translateY(3px);
+      transition: transform 0.08s steps(2);
+    }
+
+    .folder-tab:hover {
+      filter: brightness(1.03);
+    }
+
+    .folder-tab:focus-visible {
+      outline: 3px solid var(--accento);
+      outline-offset: 2px;
+    }
+
+    .folder-tab[aria-selected="true"] {
+      background: var(--tab-giallo);
+      padding-top: 11px;
+      padding-bottom: 10px;
+      transform: translateY(3px);
+      box-shadow:
+        inset 3px 3px 0 var(--tab-giallo-chiaro),
+        inset -3px 0 0 var(--tab-giallo-bevel);
+    }
+
+    .folder-frame {
+      background: var(--frame-azzurro);
+      border: 3px solid var(--contorno);
+      box-shadow:
+        inset 3px 3px 0 var(--frame-azzurro-chiaro),
+        inset -3px -3px 0 var(--frame-azzurro-bevel),
+        6px 6px 0 var(--contorno);
+      padding: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .paper-sheet {
+      background: var(--carta);
+      border: 3px solid var(--contorno);
+      box-shadow:
+        inset 2px 2px 0 #FFFFFF,
+        inset -2px -2px 0 var(--carta-bevel);
+      padding: clamp(20px, 4vw, 36px);
+    }
+
+    .lang-panel[hidden] {
+      display: none;
+    }
+
+    .doc-header {
+      border-bottom: 3px solid var(--contorno);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .doc-title {
+      margin: 0 0 8px;
+      font-family: var(--font-pixel);
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.15;
+      color: var(--inchiostro);
+    }
+
+    .doc-lead {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      color: var(--inchiostro);
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.9rem;
+      color: var(--inchiostro-attenuato);
+    }
+
+    .doc-meta strong {
+      color: var(--inchiostro);
+    }
+
+    /* Griglia riepilogo "In breve" */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 0 0 28px;
+    }
+
+    .summary-card {
+      background: var(--carta-card);
+      border: 2px solid var(--contorno);
+      box-shadow: 3px 3px 0 var(--contorno);
+      padding: 12px 14px;
+    }
+
+    .summary-label {
+      display: block;
+      font-family: var(--font-pixel);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--successo-scuro);
+      margin-bottom: 4px;
+    }
+
+    .summary-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: var(--inchiostro-attenuato);
+    }
+
+    /* Sezioni */
+    section.policy-section {
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 2px dashed var(--carta-bevel);
+    }
+
+    section.policy-section:last-of-type {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .policy-section h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-pixel);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--inchiostro);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-block;
+      min-width: 28px;
+      text-align: center;
+      padding: 1px 6px;
+      background: var(--tab-giallo);
+      border: 2px solid var(--contorno);
+      box-shadow: 2px 2px 0 var(--contorno);
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .policy-section p {
+      margin: 0 0 10px;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section ul {
+      margin: 8px 0 10px;
+      padding-left: 22px;
+    }
+
+    .policy-section li {
+      margin-bottom: 7px;
+    }
+
+    .policy-section li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: #EFE9D8;
+      border: 1px solid var(--carta-bevel);
+      padding: 1px 5px;
+      color: var(--inchiostro);
+      word-break: break-word;
+    }
+
+    .callout {
+      background: #FFF9DB;
+      border: 2px solid var(--contorno);
+      box-shadow: 3px 3px 0 var(--contorno);
+      padding: 13px 16px;
+      margin: 14px 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .callout strong {
+      color: var(--inchiostro);
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 4px;
+      font-size: 0.93rem;
+      background: var(--carta-card);
+      border: 2px solid var(--contorno);
+    }
+
+    .info-table th,
+    .info-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--carta-bevel);
+      vertical-align: top;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-table th {
+      width: 34%;
+      background: #F2ECDC;
+      font-weight: 600;
+      color: var(--inchiostro);
+      border-right: 1px solid var(--carta-bevel);
+    }
+
+    .contact-box {
+      background: var(--carta-card);
+      border: 3px solid var(--contorno);
+      box-shadow: 4px 4px 0 var(--contorno);
+      padding: 16px 18px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--inchiostro);
+      background: var(--tab-giallo);
+      border: 3px solid var(--contorno);
+      box-shadow:
+        inset 2px 2px 0 var(--tab-giallo-chiaro),
+        inset -2px -2px 0 var(--tab-giallo-bevel),
+        3px 3px 0 var(--contorno);
+      padding: 9px 16px;
+    }
+
+    .contact-btn:hover {
+      background: #FFE83D;
+    }
+
+    .contact-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--contorno);
+    }
+
+    a {
+      color: #1D4E89;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: #0E2F5A;
+    }
+
+    /* Footer retrò */
+    .site-footer {
+      background-color: var(--footer-retro);
+      color: var(--testo-chiaro-attenuato);
+      border-top: 3px solid var(--contorno);
+      padding: 18px 20px;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 20px;
+      align-items: center;
+    }
+
+    .site-footer a {
+      color: var(--accento);
+    }
+
+    .noscript-note {
+      background: #FFF9DB;
+      border: 2px solid var(--contorno);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .folder-frame {
+        padding: 10px;
+      }
+
+      .info-table th,
+      .info-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .info-table th {
+        border-right: none;
+        border-bottom: none;
+        padding-bottom: 3px;
+      }
+
+      .info-table td {
+        padding-top: 3px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      .site-header,
+      .site-footer,
+      .folder-tabs {
+        display: none;
+      }
+
+      .folder-frame,
+      .paper-sheet,
+      .summary-card,
+      .callout,
+      .contact-box {
+        box-shadow: none;
+        border-color: #333333;
+        background: #FFFFFF;
+      }
+
+      main {
+        margin: 0;
+        max-width: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Icona pixel art libro/scudo (SVG inline, nessuna dipendenza esterna) -->
+          <svg width="28" height="28" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <rect x="2" y="1" width="10" height="12" fill="#15152E"/>
+            <rect x="3" y="2" width="8" height="10" fill="#FAF6EB"/>
+            <rect x="3" y="2" width="2" height="10" fill="#8EC5E8"/>
+            <rect x="6" y="4" width="4" height="1" fill="#15152E"/>
+            <rect x="6" y="6" width="4" height="1" fill="#15152E"/>
+            <rect x="6" y="8" width="3" height="1" fill="#4A4A63"/>
+            <rect x="9" y="9" width="2" height="2" fill="#73EF7A"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>My School Diary</h1>
+          <p class="brand-subtitle">Norme sulla Privacy &middot; Privacy Policy</p>
+        </div>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>Android &amp; iOS &middot; Offline-first</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="folder-tabs" role="tablist" aria-label="Lingua / Language">
+      <button
+        type="button"
+        id="tab-it"
+        class="folder-tab"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-it"
+        data-lang="it"
+      >
+        Italiano
+      </button>
+      <button
+        type="button"
+        id="tab-en"
+        class="folder-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-en"
+        data-lang="en"
+      >
+        English
+      </button>
+    </div>
+
+    <div class="folder-frame">
+      <div class="paper-sheet">
+        <noscript>
+          <div class="noscript-note">
+            JavaScript è disabilitato: viene visualizzata la versione italiana predefinita.
+          </div>
+        </noscript>
+
+        <!-- ==================== VERSIONE ITALIANA ==================== -->
+        <article id="panel-it" class="lang-panel" role="tabpanel" aria-labelledby="tab-it" lang="it">
+          <div class="doc-header">
+            <h2 class="doc-title">Norme sulla Privacy</h2>
+            <p class="doc-lead">
+              La presente informativa descrive come l'applicazione <strong>My School Diary</strong>
+              tratta le informazioni dell'utente su <strong>Android</strong> e <strong>iOS</strong>.
+              L'app è progettata secondo un approccio <em>privacy-by-design</em> e <em>offline-first</em>:
+              <strong>lo sviluppatore non raccoglie né riceve alcun dato personale</strong>.
+            </p>
+            <div class="doc-meta">
+              <span><strong>App:</strong> My School Diary</span>
+              <span><strong>Package Android:</strong> <code>it.sparetimedevlabs.myschooldiary</code></span>
+              <span><strong>Ultimo aggiornamento:</strong> 27 novembre 2026</span>
+            </div>
+          </div>
+
+          <div class="summary-grid" aria-label="Riepilogo rapido">
+            <div class="summary-card">
+              <span class="summary-label">0 Dati Raccolti</span>
+              <p class="summary-desc">Nessun dato personale raccolto, venduto o condiviso dallo sviluppatore.</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">0 Server Intermedi</span>
+              <p class="summary-desc">Connessione diretta solo verso i server ufficiali Argo DIDUP.</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">0 Tracker &amp; SDK</span>
+              <p class="summary-desc">Nessuna pubblicità, analytics, telemetria o crash reporting di terze parti.</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">100% Locale</span>
+              <p class="summary-desc">Archiviazione sul dispositivo con crittografia nativa OS e senza backup cloud.</p>
+            </div>
+          </div>
+
+          <section class="policy-section" id="it-identita">
+            <h3><span class="sec-num">0</span> Informazioni sull'applicazione</h3>
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <th>Nome applicazione</th>
+                  <td>My School Diary</td>
+                </tr>
+                <tr>
+                  <th>Identificativo Android</th>
+                  <td><code>it.sparetimedevlabs.myschooldiary</code></td>
+                </tr>
+                <tr>
+                  <th>Piattaforme supportate</th>
+                  <td>Android e iOS</td>
+                </tr>
+                <tr>
+                  <th>Descrizione</th>
+                  <td>
+                    Client personale, indipendente e offline-first per consultare il registro elettronico
+                    <strong>Argo DIDUP (Famiglia)</strong>. Non è un'app ufficiale e non è affiliata,
+                    approvata o sponsorizzata da <strong>Argo Software S.r.l.</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Contatto sviluppatore</th>
+                  <td><a href="mailto:sparetimedev-labs@tuta.io">sparetimedev-labs@tuta.io</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="policy-section" id="it-nessuna-raccolta">
+            <h3><span class="sec-num">1</span> Nessuna raccolta dati da parte dello sviluppatore</h3>
+            <ul>
+              <li>
+                <strong>My School Diary</strong> non raccoglie, non memorizza su server esterni,
+                non vende né condivide alcun dato personale o scolastico dell'utente.
+              </li>
+              <li>
+                <strong>Non esistono server intermedi</strong> gestiti dallo sviluppatore: nessuna
+                credenziale, token o dato scolastico transita mai attraverso infrastrutture dello sviluppatore.
+              </li>
+              <li>
+                L'app <strong>non integra</strong> SDK o librerie di analytics, telemetria, pubblicità,
+                profilazione, tracciamento o crash reporting di terze parti.
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="it-connessioni">
+            <h3><span class="sec-num">2</span> Connessioni di rete</h3>
+            <ul>
+              <li>
+                L'app si connette <strong>esclusivamente e direttamente via HTTPS</strong> ai server
+                ufficiali di Argo DIDUP (<code>*.portaleargo.it</code>) utilizzando le credenziali
+                inserite dall'utente (flusso <strong>OAuth2 PKCE / SSO</strong>) al solo scopo di
+                sincronizzare e visualizzare i dati scolastici (compiti, orario, calendario, avvisi).
+              </li>
+              <li>
+                Il trattamento dei dati lato server da parte del registro elettronico è regolato
+                dall'informativa sulla privacy di <strong>Argo Software S.r.l.</strong> e dell'istituto
+                scolastico dell'utente.
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="it-archiviazione">
+            <h3><span class="sec-num">3</span> Archiviazione locale e sicurezza</h3>
+            <ul>
+              <li>
+                Tutti i dati scolastici sincronizzati e le preferenze dell'app sono salvati
+                <strong>esclusivamente in locale sul dispositivo</strong> (database SQLite locale).
+                Su Android il backup cloud automatico è esplicitamente disabilitato
+                (<code>allowBackup=false</code>).
+              </li>
+              <li>
+                Le credenziali per lo sblocco rapido e i token di sessione sono cifrati localmente
+                tramite i meccanismi di sicurezza nativi del sistema operativo:
+                <strong>Android Keystore AES-256-GCM</strong> con autenticazione biometrica/credenziali
+                del dispositivo su Android, e <strong>Keychain</strong> con
+                <strong>Face ID / Touch ID / codice</strong> su iOS (esclusi dai backup cloud).
+              </li>
+              <li>
+                I <strong>dati biometrici</strong> (impronta digitale, riconoscimento facciale) sono
+                gestiti esclusivamente dal sistema operativo e <strong>non sono mai accessibili</strong>
+                all'app.
+              </li>
+              <li>
+                La schermata di login è protetta contro gli screenshot e l'acquisizione dello schermo.
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="it-esportazione">
+            <h3><span class="sec-num">4</span> Esportazione e condivisione</h3>
+            <p>
+              L'app consente di esportare e importare backup locali e di condividere l'orario scolastico
+              tramite file <code>.mydiary</code> <strong>esclusivamente su azione esplicita dell'utente</strong>
+              attraverso i selettori e i menu di condivisione nativi del sistema operativo.
+            </p>
+            <p>
+              I file <code>.mydiary</code> non vengono mai caricati automaticamente online e non includono
+              credenziali di accesso né token di sessione. L'utente ha il pieno controllo su dove salvare
+              o con chi condividere tali file.
+            </p>
+          </section>
+
+          <section class="policy-section" id="it-cancellazione">
+            <h3><span class="sec-num">5</span> Cancellazione dei dati</h3>
+            <p>
+              Poiché tutti i dati risiedono esclusivamente sul dispositivo dell'utente e nessuno sviluppatore
+              o server terzo ne conserva copia, l'utente può eliminare completamente tutti i dati in qualsiasi
+              momento in uno dei seguenti modi:
+            </p>
+            <ul>
+              <li>effettuando il <strong>logout</strong> direttamente dalle impostazioni dell'app;</li>
+              <li>cancellando i dati dell'applicazione dalle <strong>impostazioni di sistema</strong> del dispositivo;</li>
+              <li><strong>disinstallando l'app</strong> dal dispositivo.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="it-minori">
+            <h3><span class="sec-num">6</span> Studenti e minori</h3>
+            <p>
+              My School Diary può essere utilizzata da studenti, genitori e famiglie per consultare i compiti
+              e l'orario scolastico. Poiché l'app opera esclusivamente in locale senza raccogliere né trasmettere
+              dati verso server dello sviluppatore o di terze parti pubblicitarie/analitiche,
+              <strong>lo sviluppatore non raccoglie, non conserva né riceve alcun dato personale di minori</strong>.
+            </p>
+          </section>
+
+          <section class="policy-section" id="it-modifiche">
+            <h3><span class="sec-num">7</span> Modifiche alle presenti norme</h3>
+            <p>
+              Eventuali aggiornamenti alle presenti Norme sulla Privacy saranno pubblicati su questa pagina
+              con l'indicazione della nuova data di ultimo aggiornamento. In caso di modifiche sostanziali
+              al funzionamento dell'app rispetto al trattamento dei dati, l'informativa sarà aggiornata prima
+              del rilascio della relativa versione.
+            </p>
+          </section>
+
+          <section class="policy-section" id="it-contatti">
+            <h3><span class="sec-num">8</span> Contatti</h3>
+            <p>
+              Per qualsiasi domanda, richiesta di chiarimento o segnalazione riguardante queste Norme sulla
+              Privacy o la sicurezza dell'applicazione, puoi contattare direttamente lo sviluppatore:
+            </p>
+            <div class="contact-box">
+              <div>
+                <strong>Sviluppatore:</strong> sparetimedev-labs<br>
+                <strong>Email:</strong> <a href="mailto:sparetimedev-labs@tuta.io">sparetimedev-labs@tuta.io</a>
+              </div>
+              <a class="contact-btn" href="mailto:sparetimedev-labs@tuta.io?subject=My%20School%20Diary%20-%20Privacy">
+                Scrivici via Email
+              </a>
+            </div>
+            <div class="callout">
+              <strong>Nota di indipendenza:</strong> My School Diary è un progetto indipendente e non ufficiale.
+              I marchi <em>Argo</em>, <em>DIDUP</em> e <em>Argo Famiglia</em> appartengono ai rispettivi proprietari
+              (Argo Software S.r.l.) e sono citati esclusivamente per indicare la compatibilità del servizio.
+            </div>
+          </section>
+        </article>
+
+        <!-- ==================== ENGLISH VERSION ==================== -->
+        <article id="panel-en" class="lang-panel" role="tabpanel" aria-labelledby="tab-en" lang="en" hidden>
+          <div class="doc-header">
+            <h2 class="doc-title">Privacy Policy</h2>
+            <p class="doc-lead">
+              This Privacy Policy explains how the <strong>My School Diary</strong> application handles
+              user information on <strong>Android</strong> and <strong>iOS</strong>.
+              The app is built with a <em>privacy-by-design</em> and <em>offline-first</em> architecture:
+              <strong>the developer does not collect or receive any personal data</strong>.
+            </p>
+            <div class="doc-meta">
+              <span><strong>App:</strong> My School Diary</span>
+              <span><strong>Android Package:</strong> <code>it.sparetimedevlabs.myschooldiary</code></span>
+              <span><strong>Last updated:</strong> November 27, 2026</span>
+            </div>
+          </div>
+
+          <div class="summary-grid" aria-label="Quick summary">
+            <div class="summary-card">
+              <span class="summary-label">0 Data Collected</span>
+              <p class="summary-desc">No personal data is collected, sold, or shared by the developer.</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">0 Intermediary Servers</span>
+              <p class="summary-desc">Direct HTTPS connection only to official Argo DIDUP servers.</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">0 Trackers &amp; SDKs</span>
+              <p class="summary-desc">No ads, analytics, telemetry, or third-party crash reporting.</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">100% Local</span>
+              <p class="summary-desc">Stored locally on your device with native OS encryption and no cloud backup.</p>
+            </div>
+          </div>
+
+          <section class="policy-section" id="en-identity">
+            <h3><span class="sec-num">0</span> Application Information</h3>
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <th>Application Name</th>
+                  <td>My School Diary</td>
+                </tr>
+                <tr>
+                  <th>Android Package</th>
+                  <td><code>it.sparetimedevlabs.myschooldiary</code></td>
+                </tr>
+                <tr>
+                  <th>Platforms</th>
+                  <td>Android and iOS</td>
+                </tr>
+                <tr>
+                  <th>Description</th>
+                  <td>
+                    Personal, independent, offline-first client for the <strong>Argo DIDUP (Famiglia)</strong>
+                    electronic school register. It is not an official app and is not affiliated with, endorsed by,
+                    or sponsored by <strong>Argo Software S.r.l.</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Developer Contact</th>
+                  <td><a href="mailto:sparetimedev-labs@tuta.io">sparetimedev-labs@tuta.io</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="policy-section" id="en-no-collection">
+            <h3><span class="sec-num">1</span> No Data Collection by the Developer</h3>
+            <ul>
+              <li>
+                <strong>My School Diary</strong> does not collect, store on external servers, sell,
+                or share any personal or school data.
+              </li>
+              <li>
+                <strong>There are no developer-operated intermediary servers:</strong> no credentials,
+                session tokens, or school records ever pass through infrastructure controlled by the developer.
+              </li>
+              <li>
+                The app <strong>does not integrate</strong> any third-party analytics, telemetry, advertising,
+                tracking, or crash reporting SDKs.
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="en-network">
+            <h3><span class="sec-num">2</span> Network Connections</h3>
+            <ul>
+              <li>
+                The app connects <strong>exclusively and directly over HTTPS</strong> to the official
+                Argo DIDUP servers (<code>*.portaleargo.it</code>) using the credentials entered by the user
+                (<strong>OAuth2 PKCE / SSO</strong> flow) solely to synchronize and display school information
+                (homework, timetable, calendar, notices).
+              </li>
+              <li>
+                Server-side data processing is governed by the privacy policy of
+                <strong>Argo Software S.r.l.</strong> and the user's school institution.
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="en-storage">
+            <h3><span class="sec-num">3</span> Local Storage and Security</h3>
+            <ul>
+              <li>
+                All synchronized school data and app preferences are stored <strong>exclusively locally
+                on the user's device</strong> (local SQLite database), with Android cloud backup disabled
+                (<code>allowBackup=false</code>).
+              </li>
+              <li>
+                Quick-unlock credentials and session tokens are encrypted locally using the operating
+                system's native security mechanisms: <strong>Android Keystore AES-256-GCM</strong> with
+                biometric/device authentication on Android, and <strong>Keychain</strong> with
+                <strong>Face ID / Touch ID / passcode</strong> on iOS (excluded from cloud backups).
+              </li>
+              <li>
+                <strong>Biometric data</strong> (fingerprint, facial recognition) is handled exclusively by
+                the operating system and is <strong>never accessible</strong> to the app.
+              </li>
+              <li>
+                The login screen is protected against screenshots and screen capture.
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="en-export">
+            <h3><span class="sec-num">4</span> Export and Sharing</h3>
+            <p>
+              The app allows exporting and importing local backups and sharing the school timetable via
+              <code>.mydiary</code> files <strong>only upon explicit user action</strong> through the
+              operating system's native file pickers and share sheets.
+            </p>
+            <p>
+              <code>.mydiary</code> files are never uploaded automatically and never include login credentials
+              or session tokens. The user has full control over where these files are saved or shared.
+            </p>
+          </section>
+
+          <section class="policy-section" id="en-deletion">
+            <h3><span class="sec-num">5</span> Data Deletion</h3>
+            <p>
+              Because all data resides exclusively on the user's device and no copies are held by the developer,
+              the user can permanently delete all data at any time by:
+            </p>
+            <ul>
+              <li><strong>logging out</strong> from the app settings;</li>
+              <li>clearing the app's data from the device's <strong>system settings</strong>; or</li>
+              <li><strong>uninstalling the app</strong> from the device.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="en-children">
+            <h3><span class="sec-num">6</span> Students and Minors</h3>
+            <p>
+              My School Diary may be used by students, parents, and families to check homework and school
+              timetables. Because the app operates entirely locally without transmitting data to the developer
+              or third-party analytics/advertising services, <strong>the developer does not collect, store,
+              or receive any personal data of minors</strong>.
+            </p>
+          </section>
+
+          <section class="policy-section" id="en-changes">
+            <h3><span class="sec-num">7</span> Changes to This Privacy Policy</h3>
+            <p>
+              Any updates to this Privacy Policy will be published on this page with an updated revision date.
+              If any material changes affect how the app handles data, this policy will be updated prior to
+              releasing the corresponding app version.
+            </p>
+          </section>
+
+          <section class="policy-section" id="en-contact">
+            <h3><span class="sec-num">8</span> Contact</h3>
+            <p>
+              If you have any questions, requests, or security reports regarding this Privacy Policy or the
+              application, please contact the developer directly:
+            </p>
+            <div class="contact-box">
+              <div>
+                <strong>Developer:</strong> sparetimedev-labs<br>
+                <strong>Email:</strong> <a href="mailto:sparetimedev-labs@tuta.io">sparetimedev-labs@tuta.io</a>
+              </div>
+              <a class="contact-btn" href="mailto:sparetimedev-labs@tuta.io?subject=My%20School%20Diary%20-%20Privacy">
+                Email Developer
+              </a>
+            </div>
+            <div class="callout">
+              <strong>Independence Notice:</strong> My School Diary is an independent, unofficial project.
+              The trademarks <em>Argo</em>, <em>DIDUP</em>, and <em>Argo Famiglia</em> belong to their
+              respective owners (Argo Software S.r.l.) and are used solely to identify service compatibility.
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>My School Diary &middot; <code>it.sparetimedevlabs.myschooldiary</code></span>
+      <span>
+        Contatti: <a href="mailto:sparetimedev-labs@tuta.io">sparetimedev-labs@tuta.io</a>
+        &middot;
+        Font: <a href="../pixelify_sans_ofl.txt">Pixelify Sans (SIL OFL 1.1)</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll(".folder-tab");
+      var panels = {
+        it: document.getElementById("panel-it"),
+        en: document.getElementById("panel-en")
+      };
+      var titles = {
+        it: "Norme sulla Privacy — My School Diary",
+        en: "Privacy Policy — My School Diary"
+      };
+
+      function setLanguage(lang, updateHash) {
+        if (lang !== "it" && lang !== "en") lang = "it";
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+
+        tabs.forEach(function (tab) {
+          var isSelected = tab.getAttribute("data-lang") === lang;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+        });
+
+        panels.it.hidden = lang !== "it";
+        panels.en.hidden = lang !== "en";
+
+        if (updateHash && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          if (lang === "en") {
+            url.searchParams.set("lang", "en");
+          } else {
+            url.searchParams.delete("lang");
+          }
+          window.history.replaceState(null, "", url.toString());
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setLanguage(tab.getAttribute("data-lang"), true);
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var requested = (params.get("lang") || window.location.hash.replace("#", "")).toLowerCase();
+      if (requested === "en") {
+        setLanguage("en", false);
+      }
+    })();
+  </script>
+</body>
+</html>
