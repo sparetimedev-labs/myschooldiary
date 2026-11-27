@@ -1,5 +1,19 @@
 # My School Diary
 
+[![CI](https://img.shields.io/github/actions/workflow/status/sparetimedev-labs/myschooldiary/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/sparetimedev-labs/myschooldiary/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sparetimedev-labs/myschooldiary?style=flat-square&logo=github&color=4B8BBE)](https://github.com/sparetimedev-labs/myschooldiary/releases)
+![Android](https://img.shields.io/badge/Android-API%2026%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-15.0%2B-000000?style=flat-square&logo=apple&logoColor=white)
+[![License](https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-F5A623?style=flat-square)](LICENSE)
+
+![Kotlin](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsparetimedev-labs%2Fmyschooldiary%2Fmain%2Fgradle%2Flibs.versions.toml&query=%24.versions.kotlin&label=Kotlin&color=7F52FF&style=flat-square&logo=kotlin&logoColor=white)
+![ComposeMultiplatform](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsparetimedev-labs%2Fmyschooldiary%2Fmain%2Fgradle%2Flibs.versions.toml&query=%24.versions.composeMultiplatform&label=Compose%20Multiplatform&color=4285F4&style=flat-square&logo=jetpackcompose&logoColor=white)
+![Ktor](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsparetimedev-labs%2Fmyschooldiary%2Fmain%2Fgradle%2Flibs.versions.toml&query=%24.versions.ktor&label=Ktor&color=087CFA&style=flat-square&logo=ktor&logoColor=white)
+![RoomKMP](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsparetimedev-labs%2Fmyschooldiary%2Fmain%2Fgradle%2Flibs.versions.toml&query=%24.versions.room&label=Room%20KMP&color=3DDC84&style=flat-square&logo=sqlite&logoColor=white)
+![Offline-First](https://img.shields.io/badge/Offline--First-100%25-2EA043?style=flat-square)
+![Privacy](https://img.shields.io/badge/Privacy-Zero%20Server-6E40C9?style=flat-square&logo=shield&logoColor=white)
+![Pixel Art](https://img.shields.io/badge/UI-Pixel%20Art-FF6B6B?style=flat-square)
+
 App **Android e iOS** personale, sicura e **offline-first** per consultare i compiti del registro elettronico **Argo DIDUP (Famiglia)**, con in più strumenti quotidiani come **Orario Scolastico**, **Zaino** e **Calendario**.
 Ha un aspetto **Pixel Art** curato nei dettagli e nessun server di terze parti: **nessun dato personale o scolastico lascia il tuo dispositivo**.
 È sviluppata con **Kotlin Multiplatform + Compose Multiplatform**: un'unica base di codice e un'unica UI per Android e iOS.
